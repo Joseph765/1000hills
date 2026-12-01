@@ -3,6 +3,22 @@
 	import Text from '#lib/components/Text.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import HillsDivider from '#lib/components/HillsDivider.svelte';
+	import VideoEmbed from '#lib/components/VideoEmbed.svelte';
+
+	const disciples = [
+		{
+			title: 'A home',
+			text: 'The disciples live together at the Disciple House, a home 1000 Hills rents for them.'
+		},
+		{
+			title: 'Work that matters',
+			text: 'They run the ministry day to day, setting up and breaking down every service.'
+		},
+		{
+			title: 'A presence in the neighborhood',
+			text: 'They care for neighbors nearby, especially single mothers and elderly neighbors who come for food, clothing, and other needs.'
+		}
+	];
 
 	const happens = [
 		{
@@ -24,7 +40,7 @@
 	<title>Church in the Field · 1000 Hills Ministry</title>
 	<meta
 		name="description"
-		content="Every day, we gather on a small patch of grass to share a meal, worship together, and remind our neighbors that God loves them and so do we."
+		content="Bring the hope of Jesus to those living in despair. Every day, we hold church outdoors in Houston to worship, pray, preach the gospel, and share a meal with people facing homelessness, addiction, and poverty."
 	/>
 </svelte:head>
 
@@ -33,33 +49,140 @@
 		<div class="hero-copy">
 			<Text variant="eyebrow">Church in the Field</Text>
 
-			<Heading level={1} id="hero-title">No one in Houston should face despair alone.</Heading>
+			<Heading level={1} id="hero-title">Bring the hope of Jesus to those living in despair.</Heading>
 
 			<Text size="l">
-				Every day, we gather on a small patch of grass to share a meal, worship together,
-				and remind our neighbors that God loves them, and so do we.
+				Every day, we hold church outdoors in Houston to worship, pray, preach the gospel, and
+				share a meal with people facing homelessness, addiction, and poverty. Your gift keeps us
+				there.
 			</Text>
 
 			<div class="hero-actions">
-				<Button href="https://www.paypal.com/donate/?hosted_button_id=CMTD9CKPZFAJU" block="mobile" target="_blank">Give today</Button>
-				<Button href="/contact" variant="secondary" block="mobile">Volunteer</Button>
+				<Button
+					href="https://www.paypal.com/donate/?hosted_button_id=CMTD9CKPZFAJU"
+					block="mobile"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Donate<span class="visually-hidden"> (opens in a new tab)</span>
+				</Button>
 			</div>
 		</div>
 
 		<figure class="hero-photo">
-			<!--
-				Swap this placeholder for the real photo, e.g.
-				<img src="/images/church-in-the-field.jpg" alt="[Who is in the photo]" width="1200" height="900" />
-			-->
-			<div class="photo-placeholder">
-				[Photo: selfie]
-			</div>
-			<Text as="figcaption" variant="caption">[Names], at Church in the Field</Text>
+			<img
+				src="/images/prayer-circle-2.PNG"
+				alt="A group of men and women holding hands in a prayer circle"
+				width="1280"
+				height="720"
+				fetchpriority="high"
+			/>
+			<Text as="figcaption" variant="caption">Praying together at Church in the Field</Text>
 		</figure>
 	</div>
 </section>
 
 <HillsDivider groundColor="var(--color-surface)" />
+
+<section class="aaron" aria-labelledby="aaron-title">
+	<div class="aaron-inner">
+		<div class="aaron-copy">
+			<Text variant="eyebrow">Aaron's story</Text>
+			<Heading level={2} id="aaron-title">The words he left behind</Heading>
+			<Text size="l">
+				Aaron Putnam spent ten years lost to drug addiction and homelessness. One night, bleeding on
+				a Houston street, he cried out to Jesus to save him. A week later, he came to a 1000 Hills
+				service, joined our discipleship home, and began to grow in the Lord.
+			</Text>
+			<Text size="l">
+				Aaron was later murdered in downtown Houston, but the testimony he left behind still points
+				people to Jesus. Help us reach the next person crying out for hope.
+			</Text>
+			<div class="aaron-actions">
+				<Button
+					href="https://www.paypal.com/donate/?hosted_button_id=CMTD9CKPZFAJU"
+					block="mobile"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Donate<span class="visually-hidden"> (opens in a new tab)</span>
+				</Button>
+			</div>
+			<Text size="s" class="aaron-book">
+				Aaron's full testimony is
+				<a href="https://www.amazon.com/dp/B0GW88RYCH" target="_blank" rel="noopener noreferrer"
+					>published as a book<span class="visually-hidden"> (opens in a new tab)</span></a
+				>.
+			</Text>
+		</div>
+
+		<figure class="aaron-quote">
+			<blockquote>
+				<Text as="p" variant="caption" size="l" tone="default" measure={false}>
+					"I am a new creation in Christ Jesus. He has given me a new beginning, a fresh start and a
+					new way to look at life. I owe my life to Jesus Christ."
+				</Text>
+			</blockquote>
+			<Text as="figcaption" variant="eyebrow">Aaron Putnam, Disciple of Jesus Christ</Text>
+		</figure>
+	</div>
+</section>
+
+<section class="disciples" aria-labelledby="disciples-title">
+	<div class="disciples-inner">
+		<figure class="disciples-photo">
+			<div class="photo-placeholder">[Photo: the disciples together at the Disciple House]</div>
+		</figure>
+
+		<div class="disciples-copy">
+			<Text variant="eyebrow">The Disciple House</Text>
+			<Heading level={2} id="disciples-title">From the streets to a new life in Christ</Heading>
+			<Text size="l">
+				The men we call disciples once lived on the streets themselves. Now 1000 Hills gives them a
+				home, meaningful work, and a place to grow in their faith.
+			</Text>
+
+			<ul class="disciples-list">
+				{#each disciples as item (item.title)}
+					<li>
+						<Heading level={3} size="l">{item.title}</Heading>
+						<Text>{item.text}</Text>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="church" aria-labelledby="church-title">
+	<div class="church-inner">
+		<div class="church-copy">
+			<Text variant="eyebrow">Church in the Field</Text>
+			<Heading level={2} id="church-title">A church service, every day of the year</Heading>
+			<Text size="l">
+				Each service includes praise and worship, preaching from God's Word, prayer, and a meal
+				shared together. Everyone is welcome, whatever they're facing.
+			</Text>
+			<div class="church-actions">
+				<Button href="/service" variant="secondary" block="mobile">See service times</Button>
+			</div>
+		</div>
+
+		<figure class="church-video">
+			<VideoEmbed provider="youtube" id="7Zq4LNAjkrs" title="A Church in the Field service" />
+			<Text as="figcaption" size="s">
+				Video by
+				<a href="https://www.youtube.com/@cruhoustonvideos" target="_blank" rel="noopener noreferrer"
+					>Cru Houston<span class="visually-hidden"> (opens in a new tab)</span></a
+				>
+			</Text>
+		</figure>
+	</div>
+</section>
+
+<!--
+	V2 homepage sections, commented out while V3 sections are built (see CLAUDE.md → V3 plan).
+	Their styles are still below; delete both once V3 replaces them.
 
 <section class="happens" aria-labelledby="happens-title">
 	<div class="happens-inner">
@@ -108,10 +231,6 @@
 <section class="meal" aria-label="A word about serving">
 	<div class="meal-inner">
 		<figure class="meal-photo">
-			<!--
-				Swap this placeholder for the real photo, e.g.
-				<img src="/images/....jpg" alt="[Who is in the photo]" width="1200" height="900" />
-			-->
 			<div class="photo-placeholder">
 				[Photo: a volunteer serving a plate of food to someone at Church in the Field]
 			</div>
@@ -128,6 +247,7 @@
 		</figure>
 	</div>
 </section>
+-->
 
 <style>
 	.visually-hidden {
@@ -205,7 +325,140 @@
 		border-radius: var(--border-radius);
 	}
 
-	/* ---------- What happens in the field (white) ---------- */
+	/* ---------- Aaron's story (white) ---------- */
+	.aaron {
+		background: var(--color-surface);
+	}
+
+	.aaron-inner {
+		max-width: var(--size-content-max);
+		margin-inline: auto;
+		padding: var(--space-xxxl) var(--size-gutter);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xxl) 3.5rem;
+	}
+
+	.aaron-copy {
+		flex: 1 1 440px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-m);
+	}
+
+	.aaron-actions {
+		padding-top: var(--space-xs);
+	}
+
+	.aaron-copy :global(.aaron-book a) {
+		color: var(--color-text-link);
+	}
+
+	.aaron-quote {
+		flex: 1 1 400px;
+		min-width: 0;
+		margin: 0;
+		padding: var(--space-xl);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-m);
+		background: var(--color-surface-tint);
+		border-radius: var(--border-radius);
+	}
+
+	.aaron-quote blockquote {
+		margin: 0;
+	}
+
+	/* ---------- The disciples (mist) ---------- */
+	.disciples {
+		background: var(--color-background);
+	}
+
+	.disciples-inner {
+		max-width: var(--size-content-max);
+		margin-inline: auto;
+		padding: var(--space-xxxl) var(--size-gutter);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xxl) 3.5rem;
+	}
+
+	.disciples-photo {
+		flex: 1 1 420px;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.disciples-copy {
+		flex: 1 1 440px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-m);
+	}
+
+	.disciples-list {
+		margin: 0;
+		padding: var(--space-xs) 0 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-m);
+	}
+
+	.disciples-list li {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xxs);
+		padding-left: var(--space-m);
+		border-left: var(--border-width-strong) solid var(--color-border-decorative);
+	}
+
+	/* ---------- Church in the Field (feature / haze) ---------- */
+	.church {
+		background: var(--color-surface-feature);
+	}
+
+	.church-inner {
+		max-width: var(--size-content-max);
+		margin-inline: auto;
+		padding: var(--space-xxxl) var(--size-gutter);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xxl) 3.5rem;
+	}
+
+	.church-copy {
+		flex: 1 1 380px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-m);
+	}
+
+	.church-actions {
+		padding-top: var(--space-xs);
+	}
+
+	.church-video {
+		flex: 1.4 1 480px;
+		min-width: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+	}
+
+	.church-video a {
+		color: var(--color-text-link);
+	}
+
+	/* ---------- V2 (commented out): What happens in the field (white) ---------- */
 	.happens {
 		background: var(--color-surface);
 	}
@@ -308,6 +561,9 @@
 		.hero-inner {
 			padding: 2.5rem var(--space-m) var(--space-xl);
 		}
+		.aaron-inner,
+		.disciples-inner,
+		.church-inner,
 		.happens-inner,
 		.donate-inner,
 		.meal-inner {
