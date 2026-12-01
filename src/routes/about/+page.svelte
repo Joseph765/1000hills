@@ -36,8 +36,7 @@
 				<img src="/images/....jpg" alt="[Who is in the photo]" width="1200" height="900" />
 			-->
 			<div class="photo-placeholder">
-				[Photo: the disciples or a visiting church serving a meal at Church in the Field, candid,
-				daylight]
+				[Photo of the disciples]
 			</div>
 			<Text as="figcaption" variant="caption">[Names], at Church in the Field</Text>
 		</figure>
